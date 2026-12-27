@@ -59,7 +59,7 @@ Runs 2 and 3 use the messages we fixed the instructions with, so those scores ar
 ## Limits
 
 - 30 made-up messages is a small test. Real scams are messier, and it will miss some.
-- The same person wrote the messages and the tool, with the same AI's help. It has not been tested with real users.
+- The same AI helped write both the test messages and the tool. It has not been tested with real users.
 - The scam links in the tests use reserved names such as `.example`, which may make them easier to spot.
 - It can't tell who really sent a message. A copied, ordinary-looking message can get "No clear warning signs".
 - The link check knows about 20 organisations.
