@@ -1,8 +1,9 @@
 import { MAX_CHARS, MAX_IMAGE_BYTES } from '../shared/types.ts'
-import { analyseText, readScreenshot, UserError } from './analyse.ts'
+import { type Ask, analyseText, askCloudflare, askGroq, readScreenshot, UserError } from './analyse.ts'
 
 interface Env {
-  GROQ_API_KEY: string
+  AI: Ai
+  GROQ_API_KEY?: string
   LIMITER: RateLimit
 }
 
@@ -17,14 +18,14 @@ export default {
       const person = request.headers.get('CF-Connecting-IP') ?? 'local'
       const { success } = await env.LIMITER.limit({ key: person })
       if (!success) throw new UserError(429, 'That is a lot of checks. Wait a minute, then try again.')
-      if (!env.GROQ_API_KEY) throw new UserError(500, 'The checker has not been set up yet (no API key).')
 
       if (Number(request.headers.get('Content-Length') ?? 0) > MAX_BODY) throw new UserError(413, 'That is too big to check.')
       const raw = await request.text()
       if (raw.length > MAX_BODY) throw new UserError(413, 'That is too big to check.')
       const input = readInput(raw)
-      const text = 'image' in input ? await readScreenshot(env.GROQ_API_KEY, input.image) : input.text
-      return reply(200, await analyseText(env.GROQ_API_KEY, text))
+      const ask = askEither(env)
+      const text = 'image' in input ? await readScreenshot(ask, input.image) : input.text
+      return reply(200, await analyseText(ask, text))
     } catch (e) {
       if (e instanceof UserError) return reply(e.status, { error: e.message })
       console.error('Unexpected error', e instanceof Error ? e.name : 'unknown')
@@ -32,6 +33,23 @@ export default {
     }
   },
 } satisfies ExportedHandler<Env>
+
+/** Cloudflare first, then Groq if Cloudflare is busy or down. */
+function askEither(env: Env): Ask {
+  return async (body) => {
+    try {
+      return await askCloudflare(env.AI)(body)
+    } catch (e) {
+      console.error('Cloudflare AI failed', e instanceof Error ? e.name : '')
+    }
+    try {
+      if (env.GROQ_API_KEY) return await askGroq(env.GROQ_API_KEY)(body)
+    } catch (e) {
+      console.error('Groq failed', e instanceof Error ? e.message : '')
+    }
+    throw new UserError(503, 'The checker is busy right now. Wait a minute, then try again.')
+  }
+}
 
 // The start of every real PNG or JPG file, in base64.
 const IMAGE = /^data:image\/(png;base64,iVBORw0KGgo|jpeg;base64,\/9j\/)[A-Za-z0-9+/]+=*$/

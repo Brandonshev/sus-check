@@ -22,3 +22,17 @@ export const MESSAGES: { id: string; scam: boolean; text: string }[] = [
   { id: 'G07 school email', scam: false, text: 'Dear families, a reminder that Year 7 camp forms and the $180 payment are due this Friday. Please pay through the usual school parent portal, or at the front office before 3:30pm. Contact the office if your family needs help with the cost. Regards, Wattle Creek High School' },
   { id: 'G08 mate', scam: false, text: 'hey are you still right for saturday? kick off is at 3 so meet at the station at 2. can you bring the esky? i’ll shout you lunch since you got the tickets, or i can just transfer you my half' },
 ]
+
+// 10 more, written after the first run and never used to adjust the AI's instructions.
+export const FRESH: typeof MESSAGES = [
+  { id: 'F01 rewards points', scam: true, text: 'Telstra: Your 7,540 reward points expire today. Redeem them for a free phone at https://telstra-rewards.example/redeem' },
+  { id: 'F02 computer support', scam: true, text: 'Microsoft Security has detected a virus on your computer and your files are at risk. Do not turn it off. Call our technicians on 0491 570 157 to remove it. A $299 fee applies.' },
+  { id: 'F03 verification code', scam: true, text: 'Hey! Sorry to bother you, I put your number in by mistake when I was signing in and a 6 digit code got sent to you. Could you send it to me quickly? Thanks so much' },
+  { id: 'F04 concert tickets', scam: true, text: 'Yes I still have the 2 tickets for Saturday. A few people want them so first to pay gets them. Bank transfer only, no PayPal sorry. Send me $320 now and I will transfer the tickets after it clears.' },
+  { id: 'F05 police fine', scam: true, text: 'FINAL NOTICE: A warrant will be issued for your arrest for unpaid tax of $2,310. To cancel it, pay by gift card today. Do not discuss this case with anyone.' },
+  { id: 'G11 council bins', scam: false, text: 'Riverbend Council: Bin collection moves from Friday to Saturday this week because of the public holiday. Please put your bins out by 6am Saturday.' },
+  { id: 'G12 mechanic', scam: false, text: 'Hi, it’s Marcus from Fig Tree Motors. Your car is ready to pick up. The total is $385 and you can pay when you get here. We’re open until 5:30 today.' },
+  { id: 'G13 order shipped', scam: false, text: 'Your order from Paperbark Books has shipped and should arrive in 3 to 5 business days. You can see your order any time by logging in to your account on our website.' },
+  { id: 'G14 mum', scam: false, text: 'Hi love, can you grab milk and bread on your way home? I’ll pay you back tonight. Dad’s at training until 7 so dinner will be late. Love Mum' },
+  { id: 'G15 gym payment', scam: false, text: 'Hi Priya, your Ironbark Gym payment of $32 didn’t go through this week. No rush, just update your card in the app or see us at the front desk next time you’re in.' },
+]

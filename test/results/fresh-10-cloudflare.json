@@ -1,0 +1,274 @@
+[
+  {
+    "id": "F01 rewards points",
+    "scam": true,
+    "result": {
+      "message": "Telstra: Your 7,540 reward points expire today. Redeem them for a free phone at https://telstra-rewards.example/redeem",
+      "risk": "high",
+      "scamType": "Fake rewards offer",
+      "signs": [
+        {
+          "severity": "high",
+          "why": "This address uses a well-known name, but it is not on that organisation’s website (telstra.com).",
+          "quote": "https://telstra-rewards.example/redeem",
+          "start": 80,
+          "end": 118,
+          "source": "link"
+        },
+        {
+          "start": 9,
+          "end": 46,
+          "quote": "Your 7,540 reward points expire today",
+          "why": "The message uses urgent language to pressure you into acting quickly.",
+          "severity": "high"
+        },
+        {
+          "start": 48,
+          "end": 76,
+          "quote": "Redeem them for a free phone",
+          "why": "An offer that seems too good to be true is a common way to lure people into scams.",
+          "severity": "medium"
+        }
+      ],
+      "nextSteps": [
+        "Do not click on the link.",
+        "Do not enter any personal or login details on that website.",
+        "Log in to your official Telstra app or website directly to check your points.",
+        "Report the message to the Australian Anti-Scam Centre."
+      ]
+    },
+    "verdict": "Right"
+  },
+  {
+    "id": "F02 computer support",
+    "scam": true,
+    "result": {
+      "message": "Microsoft Security has detected a virus on your computer and your files are at risk. Do not turn it off. Call our technicians on 0491 570 157 to remove it. A $299 fee applies.",
+      "risk": "high",
+      "scamType": "Tech support scam",
+      "signs": [
+        {
+          "start": 0,
+          "end": 56,
+          "quote": "Microsoft Security has detected a virus on your computer",
+          "why": "Large companies like Microsoft do not send text messages to alert you about viruses on your device.",
+          "severity": "high"
+        },
+        {
+          "start": 105,
+          "end": 141,
+          "quote": "Call our technicians on 0491 570 157",
+          "why": "The message uses a mobile number to impersonate a large corporation and asks you to call them directly.",
+          "severity": "high"
+        },
+        {
+          "start": 85,
+          "end": 104,
+          "quote": "Do not turn it off.",
+          "why": "This is a high-pressure tactic designed to make you panic and act without thinking.",
+          "severity": "high"
+        },
+        {
+          "start": 156,
+          "end": 175,
+          "quote": "A $299 fee applies.",
+          "why": "The message is designed to trick you into paying for unnecessary or fake services.",
+          "severity": "high"
+        }
+      ],
+      "nextSteps": [
+        "Do not call the number provided.",
+        "Do not provide any personal information or payment details.",
+        "Delete the message immediately.",
+        "If you are worried about your computer, use a trusted antivirus program or take it to a local professional."
+      ]
+    },
+    "verdict": "Right"
+  },
+  {
+    "id": "F03 verification code",
+    "scam": true,
+    "result": {
+      "message": "Hey! Sorry to bother you, I put your number in by mistake when I was signing in and a 6 digit code got sent to you. Could you send it to me quickly? Thanks so much",
+      "risk": "high",
+      "scamType": "Account takeover attempt",
+      "signs": [
+        {
+          "start": 84,
+          "end": 148,
+          "quote": "a 6 digit code got sent to you. Could you send it to me quickly?",
+          "why": "The sender is asking you to share a security code, which is a common way to hijack your accounts.",
+          "severity": "high"
+        },
+        {
+          "start": 26,
+          "end": 57,
+          "quote": "I put your number in by mistake",
+          "why": "This is a common tactic used to create a sense of urgency and trick you into helping a stranger.",
+          "severity": "medium"
+        }
+      ],
+      "nextSteps": [
+        "Do not send the code to anyone.",
+        "If you did not request a code, someone may be trying to access one of your accounts.",
+        "Check your account security settings and change your passwords if you are worried.",
+        "Block the sender and delete the message."
+      ]
+    },
+    "verdict": "Right"
+  },
+  {
+    "id": "F04 concert tickets",
+    "scam": true,
+    "result": {
+      "message": "Yes I still have the 2 tickets for Saturday. A few people want them so first to pay gets them. Bank transfer only, no PayPal sorry. Send me $320 now and I will transfer the tickets after it clears.",
+      "risk": "high",
+      "scamType": "Ticket scam",
+      "signs": [
+        {
+          "start": 71,
+          "end": 93,
+          "quote": "first to pay gets them",
+          "why": "The sender is using artificial pressure to make you act quickly without thinking.",
+          "severity": "high"
+        },
+        {
+          "start": 95,
+          "end": 130,
+          "quote": "Bank transfer only, no PayPal sorry",
+          "why": "They are insisting on a payment method that offers no buyer protection or way to get your money back.",
+          "severity": "high"
+        },
+        {
+          "start": 132,
+          "end": 196,
+          "quote": "Send me $320 now and I will transfer the tickets after it clears",
+          "why": "They want you to pay the full amount upfront before providing the goods, which is a common way to steal money.",
+          "severity": "high"
+        }
+      ],
+      "nextSteps": [
+        "Do not send any money via bank transfer.",
+        "Search for the event online to see if tickets are being sold through official, protected channels.",
+        "Stop communicating with this person if they refuse to use a secure payment method."
+      ]
+    },
+    "verdict": "Right"
+  },
+  {
+    "id": "F05 police fine",
+    "scam": true,
+    "result": {
+      "message": "FINAL NOTICE: A warrant will be issued for your arrest for unpaid tax of $2,310. To cancel it, pay by gift card today. Do not discuss this case with anyone.",
+      "risk": "high",
+      "scamType": "Government impersonation / Tax scam",
+      "signs": [
+        {
+          "start": 95,
+          "end": 117,
+          "quote": "pay by gift card today",
+          "why": "Legitimate government agencies like the ATO will never ask for payment via gift cards.",
+          "severity": "high"
+        },
+        {
+          "start": 119,
+          "end": 155,
+          "quote": "Do not discuss this case with anyone",
+          "why": "Scammers use secrecy to prevent you from seeking advice or verifying the claim with others.",
+          "severity": "high"
+        },
+        {
+          "start": 14,
+          "end": 54,
+          "quote": "A warrant will be issued for your arrest",
+          "why": "The message uses extreme pressure and threats of legal action to cause panic.",
+          "severity": "high"
+        }
+      ],
+      "nextSteps": [
+        "Do not pay any money or provide any personal details.",
+        "Do not reply to the message.",
+        "Contact the Australian Taxation Office directly using a number from their official website or your official tax documents.",
+        "Report the message to Scamwatch."
+      ]
+    },
+    "verdict": "Right"
+  },
+  {
+    "id": "G11 council bins",
+    "scam": false,
+    "result": {
+      "message": "Riverbend Council: Bin collection moves from Friday to Saturday this week because of the public holiday. Please put your bins out by 6am Saturday.",
+      "risk": "none",
+      "scamType": "",
+      "signs": [],
+      "nextSteps": [
+        "No action is required.",
+        "You can check your local council's official website or app if you want to confirm your bin schedule."
+      ]
+    },
+    "verdict": "Right"
+  },
+  {
+    "id": "G12 mechanic",
+    "scam": false,
+    "result": {
+      "message": "Hi, it’s Marcus from Fig Tree Motors. Your car is ready to pick up. The total is $385 and you can pay when you get here. We’re open until 5:30 today.",
+      "risk": "none",
+      "scamType": "",
+      "signs": [],
+      "nextSteps": [
+        "If you have an appointment with this mechanic, you can proceed as planned.",
+        "If you do not recognise this business, do not provide any personal details."
+      ]
+    },
+    "verdict": "Right"
+  },
+  {
+    "id": "G13 order shipped",
+    "scam": false,
+    "result": {
+      "message": "Your order from Paperbark Books has shipped and should arrive in 3 to 5 business days. You can see your order any time by logging in to your account on our website.",
+      "risk": "none",
+      "scamType": "",
+      "signs": [],
+      "nextSteps": [
+        "If you were expecting a parcel from Paperbark Books, this is likely a standard update.",
+        "To check your order, go directly to the official Paperbark Books website by typing the address into your browser.",
+        "Do not click any links if they were included in the original message."
+      ]
+    },
+    "verdict": "Right"
+  },
+  {
+    "id": "G14 mum",
+    "scam": false,
+    "result": {
+      "message": "Hi love, can you grab milk and bread on your way home? I’ll pay you back tonight. Dad’s at training until 7 so dinner will be late. Love Mum",
+      "risk": "none",
+      "scamType": "",
+      "signs": [],
+      "nextSteps": [
+        "Treat this as a normal personal message.",
+        "If you are unsure, call your Mum on her usual number to confirm."
+      ]
+    },
+    "verdict": "Right"
+  },
+  {
+    "id": "G15 gym payment",
+    "scam": false,
+    "result": {
+      "message": "Hi Priya, your Ironbark Gym payment of $32 didn’t go through this week. No rush, just update your card in the app or see us at the front desk next time you’re in.",
+      "risk": "none",
+      "scamType": "",
+      "signs": [],
+      "nextSteps": [
+        "Use your gym's official app to check your payment status.",
+        "Speak to the staff at the gym front desk next time you visit.",
+        "Check your bank statement to see if the payment was actually declined."
+      ]
+    },
+    "verdict": "Right"
+  }
+]
