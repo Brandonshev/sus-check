@@ -77,7 +77,7 @@ export default function App() {
           <textarea id="message" rows={5} maxLength={MAX_CHARS} value={text} onChange={(e) => setText(e.target.value)} />
           <div className="actions">
             <button className="primary" disabled={!!busy}>
-              Check message
+              <span aria-live="polite">{busy || 'Check message'}</span>
             </button>
             <label className={busy ? 'upload disabled' : 'upload'}>
               Upload a screenshot
@@ -101,12 +101,11 @@ export default function App() {
             ))}
           </div>
           <p className="privacy">
-            We don’t store messages or screenshots. They are sent to an AI provider (Groq) to be checked, so cover or remove names, account
-            numbers and codes first.
+            We don’t store messages or screenshots. They are sent to an AI provider (Cloudflare, or Groq as a backup) to be checked, so cover
+            or remove names, account numbers and codes first.
           </p>
         </form>
         <div ref={output} className="output" aria-live="polite">
-          {busy && <p className="busy">{busy}</p>}
           {error && <p className="error">{error}</p>}
           {result && <Results result={result} />}
         </div>

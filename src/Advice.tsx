@@ -4,7 +4,7 @@ const FORM_BACK = new Date('2027-01-04T12:00:00+11:00')
 export default function Advice() {
   return (
     <section className="advice">
-      <h2>What to do now</h2>
+      <h2>What to do now if it looks like a scam</h2>
       <ul>
         <li>
           <strong>Don’t click.</strong> Don’t open links, reply, or call a number in the message.

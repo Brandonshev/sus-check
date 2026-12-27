@@ -42,8 +42,7 @@ button:disabled, .upload.disabled { opacity: 0.55; cursor: default; }
 
 .output { scroll-margin-top: 16px; }
 .output > * { margin-top: 24px; }
-.busy, .error { background: #fff; border: 2px solid var(--soft); border-radius: 12px; padding: 16px 24px; font-weight: 700; }
-.error { border-color: #a32414; color: #a32414; }
+.error { background: #fff; border: 2px solid #a32414; border-radius: 12px; padding: 16px 24px; font-weight: 700; color: #a32414; }
 
 .results { overflow: hidden; }
 .verdict { margin: -24px -24px 0; padding: 20px 24px; }
