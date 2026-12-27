@@ -1,4 +1,4 @@
-import { Fragment, useState } from 'react'
+import { type CSSProperties, Fragment, useState } from 'react'
 import type { Sign } from '../shared/types.ts'
 import { SERIOUS } from './Results.tsx'
 
@@ -15,7 +15,10 @@ function cut(message: string, signs: Sign[]) {
 export default function Message({ message, signs }: { message: string; signs: Sign[] }) {
   const [open, setOpen] = useState<Sign | null>(null)
   const parts = cut(message, signs)
+  // The full stop after a highlight stays beside it when its note opens.
   const lastOpen = parts.findLastIndex((p) => p.sign && p.sign === open)
+  const after = parts[lastOpen + 1]
+  const stop = open && after && !after.sign ? (/^[.,:;!?)]*\s?/.exec(after.text)?.[0] ?? '') : ''
 
   return (
     <div className="message">
@@ -24,6 +27,7 @@ export default function Message({ message, signs }: { message: string; signs: Si
           {sign ? (
             <mark
               className={sign.severity}
+              style={{ '--i': signs.indexOf(sign) } as CSSProperties}
               role="button"
               tabIndex={0}
               aria-expanded={open === sign}
@@ -36,9 +40,12 @@ export default function Message({ message, signs }: { message: string; signs: Si
             >
               {text}
             </mark>
+          ) : open && i === lastOpen + 1 ? (
+            text.slice(stop.length)
           ) : (
             text
           )}
+          {i === lastOpen && stop}
           {open && i === lastOpen && (
             <span className="note" role="status">
               <strong>{SERIOUS[open.severity]}.</strong> {open.why}

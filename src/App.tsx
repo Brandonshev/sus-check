@@ -15,15 +15,19 @@ const readFile = (file: File) =>
 
 export default function App() {
   const [text, setText] = useState('')
-  const [busy, setBusy] = useState('')
+  const [busy, setBusy] = useState<{ label: string; text?: string; image?: string } | null>(null)
   const [error, setError] = useState('')
   const [result, setResult] = useState<Result | null>(null)
   const output = useRef<HTMLDivElement>(null)
+  const input = useRef<HTMLTextAreaElement>(null)
+
+  const show = () => requestAnimationFrame(() => output.current?.scrollIntoView({ block: 'start' }))
 
   async function check(body: { text: string } | { image: string }) {
-    setBusy('image' in body ? 'Reading your screenshot…' : 'Checking the message…')
+    setBusy({ label: 'image' in body ? 'Reading your screenshot…' : 'Checking the message…', ...body })
     setError('')
     setResult(null)
+    show()
     try {
       const res = await fetch('/api/check', {
         method: 'POST',
@@ -36,8 +40,8 @@ export default function App() {
     } catch {
       setError('We could not reach the checker. Check your internet connection, then try again.')
     }
-    setBusy('')
-    output.current?.scrollIntoView({ block: 'start' })
+    setBusy(null)
+    show()
   }
 
   function submit(e: FormEvent) {
@@ -62,56 +66,80 @@ export default function App() {
     }
   }
 
+  function again() {
+    setText('')
+    setResult(null)
+    window.scrollTo(0, 0)
+    input.current?.focus({ preventScroll: true })
+  }
+
   return (
     <>
-      <header>
-        <img src="/favicon.svg" alt="" width="56" height="56" />
-        <div>
-          <h1>Sus Check</h1>
-          <p>Not sure about a message? See the exact warning signs, and what to do next.</p>
-        </div>
-      </header>
       <main>
-        <form onSubmit={submit}>
-          <label htmlFor="message">Paste the text or email</label>
-          <textarea id="message" rows={5} maxLength={MAX_CHARS} value={text} onChange={(e) => setText(e.target.value)} />
-          <div className="actions">
-            <button className="primary" disabled={!!busy}>
-              <span aria-live="polite">{busy || 'Check message'}</span>
-            </button>
-            <label className={busy ? 'upload disabled' : 'upload'}>
-              Upload a screenshot
-              <input type="file" accept="image/png,image/jpeg" disabled={!!busy} onChange={upload} />
-            </label>
+        <div className="hero">
+          <div className="wrap">
+            <p className="brand">
+              <img src="/favicon.svg" alt="" width="44" height="44" />
+              Sus Check
+            </p>
+            <div className="columns">
+              <div>
+                <h1>
+                  See what’s <span className="sweep">sus</span> in a message
+                </h1>
+                <p className="lead">Got a text or email that feels off? See the exact warning signs, and what to do next.</p>
+              </div>
+            <form onSubmit={submit}>
+              <label htmlFor="message">Paste the text or email</label>
+              <textarea ref={input} id="message" rows={4} placeholder="Your parcel is on hold. Pay $2.99 to…" maxLength={MAX_CHARS} value={text} onChange={(e) => setText(e.target.value)} />
+              <div className="actions">
+                <button className="primary" disabled={!!busy}>
+                  {busy?.label ?? 'Check message'}
+                </button>
+                <label className={busy ? 'upload disabled' : 'upload'}>
+                  Upload a screenshot
+                  <input type="file" accept="image/png,image/jpeg" disabled={!!busy} onChange={upload} />
+                </label>
+              </div>
+              <div className="examples">
+                <span>Or try an example:</span>
+                {EXAMPLES.map((x) => (
+                  <button
+                    type="button"
+                    key={x.label}
+                    disabled={!!busy}
+                    onClick={() => {
+                      setText(x.text)
+                      check({ text: x.text })
+                    }}
+                  >
+                    {x.label}
+                  </button>
+                ))}
+              </div>
+              <p className="privacy">
+                We don’t store messages or screenshots. They are sent to an AI provider (Cloudflare, or Groq as a backup) to be checked, so cover
+                or remove names, account numbers and codes first.
+              </p>
+            </form>
+            </div>
           </div>
-          <div className="examples">
-            <span>Or try an example:</span>
-            {EXAMPLES.map((x) => (
-              <button
-                type="button"
-                key={x.label}
-                disabled={!!busy}
-                onClick={() => {
-                  setText(x.text)
-                  check({ text: x.text })
-                }}
-              >
-                {x.label}
-              </button>
-            ))}
-          </div>
-          <p className="privacy">
-            We don’t store messages or screenshots. They are sent to an AI provider (Cloudflare, or Groq as a backup) to be checked, so cover
-            or remove names, account numbers and codes first.
-          </p>
-        </form>
-        <div ref={output} className="output" aria-live="polite">
-          {error && <p className="error">{error}</p>}
-          {result && <Results result={result} />}
         </div>
-        <Advice />
+        <div className="wrap">
+          <div ref={output} className="output" aria-live="polite">
+            {error && <p className="error">{error}</p>}
+            {busy && (
+              <section className="checking">
+                <h2>{busy.label}</h2>
+                <div className="message">{busy.image ? <img src={busy.image} alt="Your screenshot" /> : busy.text}</div>
+              </section>
+            )}
+            {result && <Results result={result} onAgain={again} />}
+          </div>
+          <Advice />
+        </div>
       </main>
-      <footer>Sus Check can make mistakes, so always check another way. Version {version}</footer>
+      <footer className="wrap">Sus Check can make mistakes, so always check another way. Version {version}</footer>
     </>
   )
 }
