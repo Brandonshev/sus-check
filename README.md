@@ -4,7 +4,7 @@ Paste a dodgy message or upload a screenshot. Sus Check highlights the exact war
 
 **Try it:** https://sus-check.brandonshev.workers.dev (three example buttons, no login)
 
-**Watch the demo (1:47):** https://youtu.be/S6i7Cz3U1e8
+**Watch the demo (1:47):** https://youtu.be/iYB4sEO2nXE
 
 Built solo for ForgeHacks December 2026, AI + Cybersecurity track.
 
