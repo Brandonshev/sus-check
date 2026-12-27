@@ -1,17 +1,27 @@
-import { type FormEvent, useState } from 'react'
+import { type ChangeEvent, type FormEvent, useRef, useState } from 'react'
 import { version } from '../package.json'
-import { MAX_CHARS, type Result } from '../shared/types.ts'
+import { MAX_CHARS, MAX_IMAGE_BYTES, type Result } from '../shared/types.ts'
+import Advice from './Advice.tsx'
 import { EXAMPLES } from './examples.ts'
 import Results from './Results.tsx'
 
+const readFile = (file: File) =>
+  new Promise<string>((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () => resolve(reader.result as string)
+    reader.onerror = reject
+    reader.readAsDataURL(file)
+  })
+
 export default function App() {
   const [text, setText] = useState('')
-  const [busy, setBusy] = useState(false)
+  const [busy, setBusy] = useState('')
   const [error, setError] = useState('')
   const [result, setResult] = useState<Result | null>(null)
+  const output = useRef<HTMLDivElement>(null)
 
-  async function check(body: { text: string }) {
-    setBusy(true)
+  async function check(body: { text: string } | { image: string }) {
+    setBusy('image' in body ? 'Reading your screenshot…' : 'Checking the message…')
     setError('')
     setResult(null)
     try {
@@ -26,7 +36,8 @@ export default function App() {
     } catch {
       setError('We could not reach the checker. Check your internet connection, then try again.')
     }
-    setBusy(false)
+    setBusy('')
+    output.current?.scrollIntoView({ block: 'start' })
   }
 
   function submit(e: FormEvent) {
@@ -35,26 +46,51 @@ export default function App() {
     else setError('Paste a message first.')
   }
 
+  async function upload(e: ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0]
+    e.target.value = '' // so choosing the same file again still works
+    if (!file) return
+    setResult(null)
+    if (!['image/png', 'image/jpeg'].includes(file.type)) return setError('Choose a PNG or JPG picture.')
+    if (file.size > MAX_IMAGE_BYTES) return setError('That picture is over 3 MB. Crop it to just the message, then try again.')
+    try {
+      const image = await readFile(file)
+      setText('')
+      check({ image })
+    } catch {
+      setError('We could not open that picture. Try another one.')
+    }
+  }
+
   return (
     <>
       <header>
-        <h1>Sus Check</h1>
-        <p>Got a message that seems off? See the exact warning signs, and what to do next.</p>
+        <img src="/favicon.svg" alt="" width="56" height="56" />
+        <div>
+          <h1>Sus Check</h1>
+          <p>Not sure about a message? See the exact warning signs, and what to do next.</p>
+        </div>
       </header>
       <main>
         <form onSubmit={submit}>
-          <label htmlFor="message">Paste the message</label>
-          <textarea id="message" rows={6} maxLength={MAX_CHARS} value={text} onChange={(e) => setText(e.target.value)} />
-          <button className="primary" disabled={busy}>
-            {busy ? 'Checking' : 'Check message'}
-          </button>
+          <label htmlFor="message">Paste the text or email</label>
+          <textarea id="message" rows={5} maxLength={MAX_CHARS} value={text} onChange={(e) => setText(e.target.value)} />
+          <div className="actions">
+            <button className="primary" disabled={!!busy}>
+              Check message
+            </button>
+            <label className={busy ? 'upload disabled' : 'upload'}>
+              Upload a screenshot
+              <input type="file" accept="image/png,image/jpeg" disabled={!!busy} onChange={upload} />
+            </label>
+          </div>
           <div className="examples">
             <span>Or try an example:</span>
             {EXAMPLES.map((x) => (
               <button
                 type="button"
                 key={x.label}
-                disabled={busy}
+                disabled={!!busy}
                 onClick={() => {
                   setText(x.text)
                   check({ text: x.text })
@@ -65,16 +101,18 @@ export default function App() {
             ))}
           </div>
           <p className="privacy">
-            We don’t store your message. It is sent to an AI provider (Groq) to be checked. Remove names, account numbers and other
-            private details first.
+            We don’t store messages or screenshots. They are sent to an AI provider (Groq) to be checked, so cover or remove names, account
+            numbers and codes first.
           </p>
         </form>
-        <div aria-live="polite">
+        <div ref={output} className="output" aria-live="polite">
+          {busy && <p className="busy">{busy}</p>}
           {error && <p className="error">{error}</p>}
           {result && <Results result={result} />}
         </div>
+        <Advice />
       </main>
-      <footer>Sus Check v{version}. It can make mistakes, so always check another way.</footer>
+      <footer>Sus Check can make mistakes, so always check another way. Version {version}</footer>
     </>
   )
 }

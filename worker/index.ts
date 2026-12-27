@@ -1,12 +1,13 @@
-import { MAX_CHARS } from '../shared/types.ts'
-import { analyseText, UserError } from './analyse.ts'
+import { MAX_CHARS, MAX_IMAGE_BYTES } from '../shared/types.ts'
+import { analyseText, readScreenshot, UserError } from './analyse.ts'
 
 interface Env {
   GROQ_API_KEY: string
   LIMITER: RateLimit
 }
 
-const MAX_BODY = 20_000
+// Images arrive as base64 text, which is a third bigger than the file.
+const MAX_BODY = Math.ceil(MAX_IMAGE_BYTES / 3) * 4 + 1000
 
 export default {
   async fetch(request, env) {
@@ -21,7 +22,9 @@ export default {
       if (Number(request.headers.get('Content-Length') ?? 0) > MAX_BODY) throw new UserError(413, 'That is too big to check.')
       const raw = await request.text()
       if (raw.length > MAX_BODY) throw new UserError(413, 'That is too big to check.')
-      return reply(200, await analyseText(env.GROQ_API_KEY, readText(raw)))
+      const input = readInput(raw)
+      const text = 'image' in input ? await readScreenshot(env.GROQ_API_KEY, input.image) : input.text
+      return reply(200, await analyseText(env.GROQ_API_KEY, text))
     } catch (e) {
       if (e instanceof UserError) return reply(e.status, { error: e.message })
       console.error('Unexpected error', e instanceof Error ? e.name : 'unknown')
@@ -30,17 +33,24 @@ export default {
   },
 } satisfies ExportedHandler<Env>
 
-function readText(raw: string): string {
-  let body: { text?: unknown } | null
+// The start of every real PNG or JPG file, in base64.
+const IMAGE = /^data:image\/(png;base64,iVBORw0KGgo|jpeg;base64,\/9j\/)[A-Za-z0-9+/]+=*$/
+
+function readInput(raw: string): { text: string } | { image: string } {
+  let body: { text?: unknown; image?: unknown } | null
   try {
     body = JSON.parse(raw)
   } catch {
     throw new UserError(400, 'We could not read that request.')
   }
+  if (typeof body?.image === 'string') {
+    if (!IMAGE.test(body.image)) throw new UserError(400, 'That file is not a PNG or JPG picture.')
+    return { image: body.image }
+  }
   const text = typeof body?.text === 'string' ? body.text.trim() : ''
   if (!text) throw new UserError(400, 'Paste a message first.')
   if (text.length > MAX_CHARS) throw new UserError(400, `That message is too long. The limit is ${MAX_CHARS} characters.`)
-  return text
+  return { text }
 }
 
 function reply(status: number, data: unknown): Response {

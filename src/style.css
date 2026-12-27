@@ -1,4 +1,80 @@
-:root { font: 20px/1.5 system-ui, sans-serif; color: #17302e; background: #f6f5f0; }
-body { margin: 0 auto; max-width: 720px; padding: 24px 16px; }
-textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 12px; }
-button { font: inherit; padding: 10px 16px; }
+:root {
+  --ink: #12303a;
+  --soft: #4b626a;
+  --line: #c3cfd2;
+  --page: #eef3f4;
+  --high: #ffc4b5;
+  --medium: #ffe07a;
+  --low: #cfe3f2;
+  font: 20px/1.5 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--page);
+}
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 760px; padding: 32px 20px; }
+h1, h2, h3, p, ul, ol { margin: 0; }
+h1 { font-size: 2rem; line-height: 1.1; }
+h2 { font-size: 1.5rem; line-height: 1.2; }
+h3 { font-size: 1.15rem; margin-top: 32px; }
+a { color: inherit; text-underline-offset: 3px; overflow-wrap: anywhere; }
+:focus-visible { outline: 3px solid #0b6e99; outline-offset: 2px; }
+
+header { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 28px; }
+header img { flex: none; }
+header p { margin-top: 6px; }
+
+form, .results, .advice { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 24px; }
+form > label { display: block; font-weight: 700; margin-bottom: 8px; }
+textarea { display: block; width: 100%; font: inherit; color: inherit; padding: 12px; border: 2px solid var(--soft); border-radius: 8px; resize: vertical; }
+
+button, .upload { font: inherit; font-weight: 700; color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 8px; padding: 10px 18px; cursor: pointer; }
+button:hover, .upload:hover { background: var(--page); }
+.primary { background: var(--ink); color: #fff; }
+.primary:hover { background: #1f4855; }
+button:disabled, .upload.disabled { opacity: 0.55; cursor: default; }
+.upload { position: relative; text-align: center; }
+.upload input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: inherit; font-size: 0; }
+.upload:focus-within { outline: 3px solid #0b6e99; outline-offset: 2px; }
+.actions, .examples { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 16px; }
+.examples button { font-weight: 400; border-width: 1px; border-color: var(--soft); padding: 8px 14px; }
+.privacy, .hint, small, footer { font-size: 0.85rem; color: var(--soft); }
+.privacy { margin-top: 20px; }
+
+.output { scroll-margin-top: 16px; }
+.output > * { margin-top: 24px; }
+.busy, .error { background: #fff; border: 2px solid var(--soft); border-radius: 12px; padding: 16px 24px; font-weight: 700; }
+.error { border-color: #a32414; color: #a32414; }
+
+.results { overflow: hidden; }
+.verdict { margin: -24px -24px 0; padding: 20px 24px; }
+.verdict p { margin-top: 6px; }
+.verdict.high { background: #a32414; color: #fff; }
+.verdict.medium { background: #ffd84d; }
+/* Grey on purpose: green would tell people the message is fine. */
+.verdict.none { background: #dbe4e7; }
+
+.message { margin-top: 10px; padding: 16px; background: var(--page); border-radius: 8px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.8; }
+mark { color: inherit; padding: 3px 2px; border-radius: 3px; cursor: pointer; text-decoration: underline dotted 2px; text-underline-offset: 4px; }
+mark.high, q.high { background: var(--high); }
+mark.medium, q.medium { background: var(--medium); }
+mark.low, q.low { background: var(--low); }
+mark[aria-expanded='true'] { text-decoration-style: solid; }
+.note { display: block; margin: 8px 0; padding: 12px 16px; background: var(--ink); color: #fff; border-radius: 8px; line-height: 1.5; white-space: normal; }
+
+.signs { list-style: none; padding: 0; }
+.signs li { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.signs li:last-child { border: 0; padding-bottom: 0; }
+.signs p { margin-top: 6px; }
+q { padding: 2px 4px; border-radius: 3px; overflow-wrap: anywhere; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+ol, .advice ul { padding-left: 1.3em; margin-top: 12px; }
+ol li + li, .advice li + li { margin-top: 10px; }
+
+.advice { margin-top: 24px; }
+footer { margin-top: 24px; }
+
+@media (max-width: 520px) {
+  body { padding: 20px 12px; }
+  form, .results, .advice { padding: 18px; }
+  .verdict { margin: -18px -18px 0; padding: 18px; }
+  .actions > * { width: 100%; }
+}
