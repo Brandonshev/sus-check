@@ -4,6 +4,8 @@ Paste a dodgy message or upload a screenshot. Sus Check highlights the exact war
 
 **Try it:** https://sus-check.brandonshev.workers.dev (three example buttons, no login)
 
+**Watch the demo (1:47):** https://youtu.be/S6i7Cz3U1e8
+
 Built solo for ForgeHacks December 2026, AI + Cybersecurity track.
 
 <img src="docs/result-phone.jpg" alt="A fake parcel text marked High risk, with three highlighted parts and an explanation open under one of them" width="320" />
@@ -87,7 +89,8 @@ To turn on the Groq backup, copy `.dev.vars.example` to `.dev.vars` and add a ke
 
 ## AI tools used
 
-- **Claude Code (Claude Opus 5.6)** wrote most of the code, the design, the test messages and the first draft of this README, working from my brief and rules.
+- **Claude Code (Claude Opus 5.6)** wrote most of the code, the design, the test messages and the first draft of this README, working from my brief and rules. It also made the demo video.
 - **Gemma 4 26B** (Cloudflare Workers AI) and **Qwen 3.8 27B** (Groq) analyse the messages.
+- **Deepgram Aura 2** (Cloudflare Workers AI) is the computer voice in the demo video.
 
 Also uses React, Vite, TypeScript, and the Atkinson Hyperlegible font, which was designed for people with low vision.
